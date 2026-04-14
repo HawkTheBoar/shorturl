@@ -10,7 +10,8 @@ use base64::Engine;
 use rand::RngCore;
 use regex::Regex;
 use serde::{Deserialize, Serialize};
-use sqlx::{sqlite::SqlitePoolOptions, Pool, Sqlite, SqlitePool};
+use sqlx::{sqlite::{SqliteConnectOptions, SqlitePoolOptions}, Pool, Sqlite, SqlitePool};
+use std::str::FromStr;
 use std::{env, net::SocketAddr, sync::Arc};
 use tracing::{error, info};
 
@@ -44,10 +45,11 @@ async fn main() -> anyhow::Result<()> {
         env::var("DATABASE_URL").unwrap_or_else(|_| "sqlite:shortener.db".to_string());
     let domain = env::var("DOMAIN").expect("DOMAIN env var is undefined");
 
-    // Create pool
+    // Create pool (create_if_missing ensures the DB file is created automatically)
+    let connect_opts = SqliteConnectOptions::from_str(&database_url)?.create_if_missing(true);
     let pool = SqlitePoolOptions::new()
         .max_connections(5)
-        .connect(&database_url)
+        .connect_with(connect_opts)
         .await?;
 
     sqlx::migrate!("./migrations").run(&pool).await?;
@@ -59,7 +61,7 @@ async fn main() -> anyhow::Result<()> {
         .route("/:hash", get(handle_get))
         .layer(Extension(state));
 
-    let addr = SocketAddr::from(([127, 0, 0, 1], 3000));
+    let addr = SocketAddr::from(([0, 0, 0, 0], 3000));
     info!("listening on http://{}", addr);
     axum::Server::bind(&addr)
         .serve(app.into_make_service())

@@ -1,0 +1,18 @@
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_URL: sqlite:/data/shortener.db
+      DOMAIN: http://localhost:3000
+    volumes:
+      - db_data:/data
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "80:80"
+
+volumes:
+  db_data:
