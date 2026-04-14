@@ -142,6 +142,21 @@
   color: var(--green);
 }
 
+.result-stats-link {
+  margin-top: 0.4rem;
+  font-size: 0.65rem;
+  letter-spacing: 0.05em;
+}
+
+.result-stats-link a {
+  color: var(--green);
+  text-decoration: none;
+}
+
+.result-stats-link a:hover {
+  text-decoration: underline;
+}
+
 .error {
   margin-top: 1rem;
   font-size: 0.8rem;

@@ -1,0 +1,138 @@
+.stats-loading {
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-style: italic;
+  margin: 1rem 0;
+}
+
+.stats-empty {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin: 1rem 0;
+  font-style: italic;
+}
+
+.meta-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1.5rem;
+}
+
+.meta-table tr + tr td {
+  padding-top: 0.4rem;
+}
+
+.meta-key {
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+  padding-right: 1.25rem;
+  vertical-align: top;
+  padding-top: 0.15rem;
+}
+
+.meta-val {
+  font-size: 0.85rem;
+  color: var(--text);
+  word-break: break-all;
+}
+
+.meta-url {
+  color: var(--accent);
+}
+
+.stats-total {
+  font-weight: bold;
+  color: var(--accent);
+}
+
+.section-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-top: 1px dashed var(--border);
+  padding-top: 1rem;
+  margin-top: 0.25rem;
+  margin-bottom: 0.75rem;
+}
+
+/* Bar chart */
+.chart {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 1.5rem;
+}
+
+.chart-row {
+  display: grid;
+  grid-template-columns: 6rem 1fr 2.5rem;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.chart-label {
+  font-size: 0.72rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.chart-bar-wrap {
+  background: rgba(196, 169, 122, 0.18);
+  height: 10px;
+  border: 1px solid var(--border);
+}
+
+.chart-bar {
+  background: var(--accent);
+  height: 100%;
+  min-width: 2px;
+  transition: width 0.3s ease;
+}
+
+.chart-count {
+  font-size: 0.72rem;
+  color: var(--muted);
+  text-align: right;
+}
+
+/* IP table */
+.ip-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1.5rem;
+}
+
+.ip-table tr + tr td {
+  padding-top: 0.3rem;
+}
+
+.ip-addr {
+  font-size: 0.8rem;
+  color: var(--text);
+  font-family: inherit;
+}
+
+.ip-count {
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-align: right;
+  padding-left: 1rem;
+}
+
+.back-link {
+  font-size: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.back-link a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.back-link a:hover {
+  color: var(--accent);
+}

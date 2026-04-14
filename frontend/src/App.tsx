@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import './App.css';
 import axios, { AxiosError } from 'axios';
 
@@ -76,6 +77,9 @@ function App() {
             <button className={`copy-btn${copied ? ' copied' : ''}`} onClick={handleCopy}>
               {copied ? 'copied!' : 'copy'}
             </button>
+          </div>
+          <div className="result-stats-link">
+            <Link to={`/${shortened.split('/').pop()}/stats`}>↗ stats</Link>
           </div>
         </div>
       )}

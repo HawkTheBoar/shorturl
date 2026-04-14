@@ -8,7 +8,9 @@ COPY src ./src
 COPY migrations ./migrations
 
 # Create a minimal database for sqlx compile-time type checking
-RUN sqlite3 shortener.db "CREATE TABLE IF NOT EXISTS urls (hash TEXT PRIMARY KEY NOT NULL, url TEXT NOT NULL);"
+RUN sqlite3 shortener.db "\
+CREATE TABLE IF NOT EXISTS urls (hash TEXT PRIMARY KEY NOT NULL, url TEXT NOT NULL, created_at INTEGER NOT NULL DEFAULT 0);\
+CREATE TABLE IF NOT EXISTS access_logs (id INTEGER PRIMARY KEY AUTOINCREMENT, hash TEXT NOT NULL, ip TEXT NOT NULL, accessed_at INTEGER NOT NULL DEFAULT 0);"
 ENV DATABASE_URL=sqlite:shortener.db
 
 RUN cargo build --release
